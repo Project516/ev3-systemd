@@ -28,5 +28,10 @@ base_name="$(basename "$sysfs_device")"
 # take only the port: ev3-ports:in3
 uart_port="$(echo "$base_name" | grep -o 'ev3-ports:in[1-4]' )"
 
+# The n_legoev3 number depends on the kernel: 29 on the stretch and buster
+# kernels, 31 since mainline took 29 and 30. Read it from the registered ones.
+modprobe -q ev3_uart_sensor_ld || true
+ldisc="$(awk '$1 == "n_legoev3" { print $2 }' /proc/tty/ldiscs)"
+
 # launch the line discipline
-exec /usr/sbin/ldattach 29 "/dev/tty_$uart_port"
+exec /usr/sbin/ldattach "${ldisc:-29}" "/dev/tty_$uart_port"

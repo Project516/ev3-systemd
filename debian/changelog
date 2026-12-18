@@ -1,6 +1,7 @@
 ev3-systemd (6.0.1) trixie; urgency=medium
 
   * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
+  * ev3-uart: read the n_legoev3 line discipline number from the kernel.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 18 Dec 2026 13:45:09 -0600
 
