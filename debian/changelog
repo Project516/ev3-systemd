@@ -9,6 +9,8 @@ ev3-systemd (6.0.1) trixie; urgency=medium
   * ev3-usb@: drop BindsTo on the udc alias device. systemd does not
     re-create SYSTEMD_ALIAS devices after daemon-reload, so the gadget was
     taken down. The EV3's udc is part of the SoC and never goes away.
+  * ev3-usb@: use a private mount namespace, so that the short mount of the
+    boot partition does not make /boot/flash fail when the unit starts early.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 18 Dec 2026 13:45:09 -0600
 
