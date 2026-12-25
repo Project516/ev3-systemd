@@ -1,18 +1,24 @@
+ev3-systemd (6.0.1+ev3dev1) trixie; urgency=medium
+
+  * ev3-uart: wait for the serial port instead of all of udev.
+  * udev: skip GPIOs that already have their permissions.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 25 Dec 2026 18:31:28 +0000
+
 ev3-systemd (6.0.1) trixie; urgency=medium
 
+  [ Project516 ]
+  * ev3-uart: read the line discipline number from the kernel.
+  * Keep USB and UART sensor services running after a daemon-reload.
   * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
-  * ev3-uart: read the n_legoev3 line discipline number from the kernel.
-  * udev: tag the Bluetooth, UART host and UDC devices on every event but
-    remove. Current systemd only keeps tags from the latest event, so a
-    change event or daemon-reload stopped ev3-usb@ and ev3-uart@.
-  * Drop the deprecated systemd-udev-settle dependency.
-  * ev3-usb@: drop BindsTo on the udc alias device. systemd does not
-    re-create SYSTEMD_ALIAS devices after daemon-reload, so the gadget was
-    taken down. The EV3's udc is part of the SoC and never goes away.
-  * ev3-usb@: use a private mount namespace, so that the short mount of the
-    boot partition does not make /boot/flash fail when the unit starts early.
 
- -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 18 Dec 2026 13:45:09 -0600
+  [ David Lechner ]
+  * ev3-usb: don't mount the boot partition to read an option that is
+    not used.
+  * Remove ev3-bluetooth.service. The kernel sets up Bluetooth by itself
+    now.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 23:11:24 -0600
 
 ev3-systemd (6.0.0) buster; urgency=medium
 
