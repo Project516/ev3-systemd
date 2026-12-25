@@ -1,3 +1,10 @@
+ev3-systemd (6.0.1+ev3dev1) trixie; urgency=medium
+
+  * ev3-uart: wait for the serial port instead of all of udev.
+  * udev: skip GPIOs that already have their permissions.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 25 Dec 2026 18:31:28 +0000
+
 ev3-systemd (6.0.1) trixie; urgency=medium
 
   [ Project516 ]
