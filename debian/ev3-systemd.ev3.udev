@@ -29,4 +29,5 @@ SUBSYSTEM=="udc", ACTION!="remove", TAG+="systemd", \
 
 # Set permissions so ev3dev group can control gpios
 SUBSYSTEM=="gpio", ACTION=="add", \
+    TEST{0020}!="power/control", \
     RUN+="/usr/bin/find /sys$devpath -type f -exec /bin/chmod g+u {} + -exec /bin/chown :ev3dev {} +"
